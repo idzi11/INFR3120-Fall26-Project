@@ -1,9 +1,3 @@
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice
-Reference for removing a book from the array using its index with Array.prototype.splice() 
-
-https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push
-Reference for adding submitted book object to the books array with Array.prototype.push()
-
 
 link to Sean Vilela video
 https://youtu.be/Ex3wMDIJ_5I
@@ -11,4 +5,18 @@ https://youtu.be/Ex3wMDIJ_5I
 Link to Idayi video:
 https://www.veed.io/view/e1dc2e49-0b61-480d-98af-997a476e4a14?source=VVP+New+Menu&panel=share
 
-Render Link:  https://infr3120-fall26-project-k30h.onrender.com
+at startup, bin/www uses dotenv to load the local .env file, then calls the connection function in config/database.js. that file connects to mongo using process.env.MONGODB_URI. models/bookm.js defines the book schema and exports the book model. app.js mounts routes/books.js at /books. The book routes use the model to create, find, update, and delete records. The ejs views display the books and provide the forms used by these routes. the /books page uses Book.find() to list books. the add form submits to the post /books route, which saves a new book with book.save(). the edit routes use Book.findById() to load a book and save() to store changes. The delete route uses Book.findByIdAndDelete() to remove a book. the local .env file stores MONGODB_URI, the mongodb connection string. dotenv loads it into process.env.
+
+note: set MONGODB_URI in the hosting provider's environment settings
+
+sources
+dotenv documentation: https://www.npmjs.com/package/dotenv
+how the dotenv package loads values from a local .env file into process.env. booknest uses this when bin/www starts so the database connection string can be read without placing it directly.
+
+nodejs environment variables: https://nodejs.org/api/environment_variables.html
+environment variables and the .env file format supported by node.js. bookNest stores and reads the MONGODB_URI setting with this
+
+MongoDB connection string formats: https://www.mongodb.com/docs/manual/reference/connection-string-formats/
+explains the connection URIs. the MONGODB_URI value used by mongoose.connect() in config/database.js relates to this
+
+most of the rest are from the class slides

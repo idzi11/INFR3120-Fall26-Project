@@ -1,4 +1,5 @@
-
+//import book model
+var Book = require('../models/bookm');
 var express = require('express');
 var router = express.Router();
 var books = [];
@@ -7,55 +8,51 @@ router.get('/add', function(req, res)
 {
     res.render('add', { title: 'Add Book' });
 });
-router.post('/', function(req, res)
+router.post('/', async function(req, res, next)
 {
-    var book =
-    {
-        title: req.body.title,
-        author: req.body.author,
-        genre: req.body.genre,
-        status: req.body.status
-    };
-
-    books.push(book);
-
+        var book = new Book
+        ({
+            title: req.body.title,
+            author:req.body.author,
+            genre:req.body.genre,
+            status:req.body.status
+        });
+        await book.save();
+        res.redirect('/books');
+});
+router.post('/delete/:id', async function(req, res, next)
+{
+    await Book.findByIdAndDelete(req.params.id);
     res.redirect('/books');
 });
-router.post('/delete/:index', function(req, res)
+//display edit book page
+router.get('/edit/:id', async function(req, res, next)
 {
-    var index = req.params.index;
-    books.splice(index, 1);
-    res.redirect('/books');
-});
-router.get('/edit/:index',function(req, res)
-{
-    var index = req.params.index;
-
-    res.render('edit',
+    var book = await Book.findById(req.params.id);
+        res.render('edit',
         {
-        title: 'Edit Book',
-        book:books[index],
-        index: index
+            title: 'Edit Book',
+            book: book
         });
 });
-router.post('/edit/:index', function(req, res)
+router.post('/edit/:id', async function(req, res, next)
 {
-    var index= req.params.index;
-    books[index] = 
-    {
-        title: req.body.title,
-        author: req.body.author,
-        genre:req.body.genre,
-        status: req.body.status
-    };
-    res.redirect('/books');
+        var book = await Book.findById(req.params.id);
+        book.title= req.body.title;
+        book.author= req.body.author;
+        book.genre = req.body.genre;
+        book.status= req.body.status;
+        await book.save();
+        res.redirect('/books');
 });
-router.get('/', function(req, res)
+//read all books from mongo
+router.get('/', async function(req, res, next)
 {
+    var books = await Book.find();
     res.render('books',
-        {
+    {
         title: 'My Collection',
         books: books
-        });
+    });
 });
 module.exports = router;

@@ -22,8 +22,8 @@
                 <td><%= book.genre %></td>
                 <td><%= book.status %></td>
                 <td>
-                    <a href="/books/edit/<%= index %>">Edit</a>
-                    <form action="/books/delete/<%= index %>" method="POST">
+                    <a href="/books/edit/<%= book._id %>">Edit</a>
+                    <form action="/books/delete/<%= book._id %>" method="POST">
                         <button type="submit">Delete</button>
                     </form>
                 </td>
@@ -31,4 +31,23 @@
         <% }); %>
     </table>
 </main>
+<script>
+    document.querySelectorAll('form').forEach(function(form)
+    {
+        form.addEventListener('submit', function(event)
+        {
+
+            var button = form.querySelector('button');
+
+            if (button.dataset.confirmed !== 'true')
+            {
+                event.preventDefault();
+
+                button.dataset.confirmed ='true';
+                button.textContent = 'Confirm deletion';
+            }
+
+        });
+    });
+</script>
 <%- include('partials/footer.ejs') %>

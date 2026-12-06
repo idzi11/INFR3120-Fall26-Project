@@ -2,7 +2,18 @@
 var Book = require('../models/bookm');
 var express = require('express');
 var router = express.Router();
-var books = [];
+//login check
+function requireLogin(req, res, next)
+{
+    // redirect logged out users
+    if (!req.session || !req.session.userId)
+    {
+        return res.redirect('/users/login');
+    }
+    next();
+}
+//must be logged in to see book routes
+router.use(requireLogin);
 
 router.get('/add', function(req, res)
 {
@@ -10,49 +21,76 @@ router.get('/add', function(req, res)
 });
 router.post('/', async function(req, res, next)
 {
-        var book = new Book
+        var newbook = new Book
         ({
             title: req.body.title,
             author:req.body.author,
             genre:req.body.genre,
-            status:req.body.status
+            status:req.body.status,
+            user: req.session.userId
         });
-        await book.save();
+        await newbook.save();
         res.redirect('/books');
 });
+//delete book if it belongs to real user
 router.post('/delete/:id', async function(req, res, next)
 {
-    await Book.findByIdAndDelete(req.params.id);
+    await Book.findOneAndDelete
+    ({
+        _id: req.params.id,
+        user: req.session.userId
+    });
     res.redirect('/books');
 });
 //display edit book page
 router.get('/edit/:id', async function(req, res, next)
 {
-    var book = await Book.findById(req.params.id);
-        res.render('edit',
-        {
-            title: 'Edit Book',
-            book: book
-        });
+    var existbook = await Book.findOne
+    ({
+        _id: req.params.id,
+        user:req.session.userId
+    });
+//error if book doesn't belong to user
+   if (!existbook)
+    {
+        return res.status(404).send('Book not found');
+    }
+    res.render('edit',
+    {
+        title: 'Edit Book',
+        book: existbook
+    });
 });
 router.post('/edit/:id', async function(req, res, next)
 {
-        var book = await Book.findById(req.params.id);
-        book.title= req.body.title;
-        book.author= req.body.author;
-        book.genre = req.body.genre;
-        book.status= req.body.status;
-        await book.save();
+        var existbook = await Book.findOne
+        ({
+            _id: req.params.id,
+            user: req.session.userId
+        });
+        //return error if not owned
+        if (!existbook)
+        {
+            return res.status(404).send('Book not found');
+        }
+        existbook.title= req.body.title;
+        existbook.author= req.body.author;
+        existbook.genre = req.body.genre;
+        existbook.status= req.body.status;
+        await existbook.save();
         res.redirect('/books');
 });
 //read all books from mongo
 router.get('/', async function(req, res, next)
 {
-    var books = await Book.find();
-    res.render('books',
+    var userbooks = await Book.find
+    ({
+            user: req.session.userId
+    });
+            res.render('books',
     {
         title: 'My Collection',
-        books: books
+        books: userbooks
     });
 });
 module.exports = router;

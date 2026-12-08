@@ -74,25 +74,25 @@ router.get('/login', function(req, res) {
 // Process login
 router.post('/login', async function(req, res, next) {
     try {
-        const { email, password } = req.body;
+        const { username, password } = req.body;
 
-        if (!email || !password) {
+        if (!username || !password) {
             return res.render('login', {
                 title: 'Login',
-                error: 'Please enter your email and password.'
+                error: 'Please enter your username and password.'
             });
         }
 
         // Find user in MongoDB
         const user = await User.findOne({
-            email: email.trim().toLowerCase()
+            username: username.trim().toLowerCase()
         });
 
         // Verify password
         if (!user || !(await bcrypt.compare(password, user.password))) {
             return res.render('login', {
                 title: 'Login',
-                error: 'Invalid email or password.'
+                error: 'Invalid username or password.'
             });
         }
 

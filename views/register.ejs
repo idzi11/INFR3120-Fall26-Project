@@ -7,6 +7,9 @@
         <h1>Register</h1>
         <p>Create your BookNest Account</p>
 
+        <% if (error) { %>
+            <p style="color: red;"><%= error %></p>
+        <% } %>
         <form action="/users/register" method="POST" class="register-form">
             <div class="form-group">
                 <label for="username">Username:</label>

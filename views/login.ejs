@@ -6,6 +6,10 @@
         <h1>Login</h1>
         <p>Login to your BookNest Account</p>
 
+        <% if (error) { %>
+            <p style="color: red;"><%= error %></p>
+        <% } %>
+
         <form action="/users/login" method="POST" class="login-form">
             <div class="form-group">
                 <label for="username">Username:</label>

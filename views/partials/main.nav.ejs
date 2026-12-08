@@ -5,11 +5,20 @@
 
         <div class="nav-links">
             <a href="/">Home</a>
-            <a href="/books">My Books</a>
-            <a href="/books/add">Add Book</a>
-            <a href="/users/login">Login</a>
-            <a href="/users/register">Register</a>
-            
+
+            <% if (isLoggedIn) { %>
+                <a href="/books">My Books</a>
+                <a href="/books/add">Add Book</a>
+
+                <form action="/users/logout" method="POST"
+                      style="display: inline;">
+                    <button type="submit" class="btn-primary">
+                        Logout
+                    </button>
+                </form>
+            <% } else { %>
+                <a href="/users/login">Login</a>
+            <% } %>
         </div>
     </div>
 </nav>

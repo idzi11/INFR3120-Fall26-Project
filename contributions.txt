@@ -1,0 +1,11 @@
+Britshi's Contributions
+
+
+
+Idayi's Contributions
+
+
+
+Sean's Contributions
+
+I was responsible for the implementation of booknests core functionality, mainly backends, database, and the book management system. I implemened the sites main book management, including the function for users to add, view, edit, and delete books from their unique collection. I also made the express routes and integrated the application with mongodb using mongoose, creating the book data model, database configuration, and storage. I also added session management and access control to ensure that book collections were linked to individual users and that users could only access or modify their own books. I also worked on debugging and refining the application's functionality, integrating the different components, resolving issues, and project references to the readme.

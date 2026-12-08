@@ -115,6 +115,91 @@ a {
     margin: auto;
 }
 
+/* Login and Register Pages */
+.login-page, .register-page {
+    background-color: #E6EBDD;
+    padding: 150px 60px;
+    box-sizing: border-box;
+    min-height: 75vh;
+
+}
+
+.login-section, .register-section {
+    max-width: 400px;
+    margin: auto;
+    background-color: #F8F5EF;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.login-section h1, .register-section h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #263D32;
+}
+
+/* Form Styling */
+.login-form, .register-form {
+    background-color: #E6EBDD;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.login-form .form-group, .register-form .form-group {
+    margin-bottom: 15px;
+}
+
+.login-form label, .register-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #263D32;
+}
+
+.login-form input, .register-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #263D32;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/*Submit Button Styling */
+.login-form button, .register-form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #263D32;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login-form button:hover, .register-form button:hover {
+    background-color: #456B55;
+}
+
+/*Links Styling */
+.register-link, .login-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #263D32;
+}   
+
+.register-link a, .login-link a {
+    color: #263D32;
+    font-weight: bold;
+}
+
+.register-link a:hover, .login-link a:hover {
+    color: #8B6548;
+}
+
+
 /* Footer */
 .footer {
     background-color: #263D32;

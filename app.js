@@ -28,6 +28,13 @@ app.use(session({
     saveUninitialized: false
 }));
 
+// Make authentication status available to all views
+app.use(function(req, res, next) {
+    res.locals.isLoggedIn = !!req.session.userId;
+    res.locals.username = req.session.username || null;
+    next();
+});
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/books', booksRouter);

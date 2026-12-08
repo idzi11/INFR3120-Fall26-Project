@@ -55,4 +55,7 @@ explains router.use() and how middleware can be applied to routes. used in route
 expresssession documentation: https://expressjs.com/en/resources/middleware/session.html
 explains how expresssession manages user sessions and allows the site to access session information through req.session
 
+session_secret: https://expressjs.com/en/resources/middleware/session
+uses the SESSION_SECRET environment variable with express session to sign and protect session cookies
+
 most of the rest are from the class slides

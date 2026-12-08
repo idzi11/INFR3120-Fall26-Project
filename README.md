@@ -56,3 +56,16 @@ expresssession documentation: https://expressjs.com/en/resources/middleware/sess
 explains how expresssession manages user sessions and allows the site to access session information through req.session
 
 most of the rest are from the class slides
+
+for authentication models/user.js defines the user schema and routes/users.js handles registration, login and logout. bcryptjs is used to hash passwords before storing them in mongodb and verify passwords when logging in. express-session stores the logged in user's information and the navigation bar changes depending on their login status. registration, login, logout and protected routes were tested locally. 
+
+note: SESSION_SECRET and MONGODB_URI need to be set in the hosting provider's environment settings
+
+sources:
+INFR3120 lecture slides and course examples: used for express routing, mongoose models, ejs and the general application structure
+
+bcryptjs: https://www.npmjs.com/package/bcryptjs
+used for hashing and comparing passwords
+
+express-session: https://expressjs.com/en/resources/middleware/session.html
+used to manage user sessions

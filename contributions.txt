@@ -1,4 +1,5 @@
-Britshi's Contributions
+Brishti's Contributions
+I contributed to the designing and styling of BookNest's login/registration page. This included creating EJS files, creating the initial routes, and updating the CSS file to incorporate the form's layout, buttons, links, and overall structure. I updated the navbar and adjusted any other minor corrections to improve the design of the site. 
 
 
 

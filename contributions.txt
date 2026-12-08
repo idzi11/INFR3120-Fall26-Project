@@ -3,7 +3,7 @@ Britshi's Contributions
 
 
 Idayi's Contributions
-
+My part mainly focused on developing the backend authentication system. This included creating the user schema, implementing registration, login and logout functionality, validating user input, preventing duplicate accounts, hashing and verifying passwords and managing user sessions. Brishti created the login and registration pages and their initial GET routes, while I developed the backend logic that made them functional. I also integrated our code, resolved merge conflicts, implemented dynamic navigation and error handling, configured the environment variables on Render, resolved deployment issues and tested the application both locally and on Render to ensure everything worked properly.
 
 
 Sean's Contributions
